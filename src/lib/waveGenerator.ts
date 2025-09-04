@@ -3,7 +3,16 @@
 
 declare global {
   interface Window {
-    RIFFWAVE: any;
+    RIFFWAVE: {
+      new (): {
+        header: {
+          sampleRate: number;
+          numChannels: number;
+        };
+        Make: (data: number[]) => void;
+        dataURI: string;
+      };
+    };
   }
 }
 
@@ -85,7 +94,6 @@ export class WaveGenerator {
         }
       } else if (char === '?') {
         // Question mark - play "Deska" sound (index 26 in the library, after Z)
-        const deskaIndex = 26; // D is the 4th letter (0-indexed), but we need to find Deska
         // For now, let's use a different approach - use the 'D' sound
         const libraryLetterStart = librarySamplesPerLetter * 3; // D is index 3
 

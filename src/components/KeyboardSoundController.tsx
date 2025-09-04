@@ -50,8 +50,7 @@ export default function KeyboardSoundController({ config, onAddToText }: Keyboar
   const downloadSound = async (soundType: string, text: string) => {
     try {
       const gen = await initGenerator();
-      const filename = `animalese_${soundType.toLowerCase()}.wav`;
-      await gen.generateAndDownloadHybrid(text, filename);
+      await gen.generateAndDownloadHybrid(text);
     } catch (error) {
       console.error('Error downloading sound:', error);
     }

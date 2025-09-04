@@ -172,7 +172,7 @@ export class HybridGenerator {
 
   // Play individual AAC file for special characters
   private async playSpecialChar(char: string): Promise<void> {
-    const audioContext = await this.getAudioContext();
+    await this.getAudioContext(); // Ensure audio context is initialized
     
     let audioPath: string | null = null;
     let volume = 0.5;
@@ -360,7 +360,6 @@ export class HybridGenerator {
       
       const processedText = this.processText(text);
       
-      let playedCharacters = 0;
       for (let i = 0; i < processedText.length; i++) {
         // Check if we should stop
         if (!this.isPlaying) {
@@ -384,7 +383,6 @@ export class HybridGenerator {
           await this.playSpecialChar(char);
         }
         
-        playedCharacters++;
         
         // Use configurable delay between characters (but not after the last character)
         if (this.isPlaying && this.config.letterDelay > 0) {
@@ -406,7 +404,7 @@ export class HybridGenerator {
   }
 
   // Generate and download as WAV (simplified version)
-  public async generateAndDownloadHybrid(text: string, filename: string = 'animalese.wav'): Promise<void> {
+  public async generateAndDownloadHybrid(text: string): Promise<void> {
     // For now, just play the audio
     // In a full implementation, we would need to record the audio output
     await this.generateHybridAudio(text);

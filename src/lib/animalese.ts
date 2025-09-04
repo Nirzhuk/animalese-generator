@@ -375,7 +375,7 @@ export class AnimaleseGenerator {
   // Generate and download hybrid audio
   public async generateAndDownloadHybrid(text: string, filename: string = 'animalese.wav'): Promise<void> {
     await this.initHybridGenerator();
-    await this.hybridGenerator!.generateAndDownloadHybrid(text, filename);
+    await this.hybridGenerator!.generateAndDownloadHybrid(text);
   }
 
   // Legacy method for individual AAC files (stacked audio)

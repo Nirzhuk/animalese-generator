@@ -34,7 +34,7 @@ interface AppState {
 
 export const useAppStore = create<AppState>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       // Initial state
       text: 'Hello! This is a test of the animalese generator. How does it sound?',
       isGenerating: false,
